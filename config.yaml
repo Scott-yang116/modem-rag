@@ -1,0 +1,77 @@
+# Modem RAG 知识库系统配置文件
+
+embedding:
+  model: "BAAI/bge-large-zh-v1.5"  # 中文优化 Embedding 模型
+  dimension: 1024                    # 向量维度
+  device: "cpu"                      # 运行设备 cpu/cuda
+  batch_size: 32                     # 批处理大小
+
+vector_store:
+  persist_directory: "./chroma_db"   # 向量库持久化目录
+  collection_name: "modem_knowledge" # 集合名称
+  top_k: 5                          # 默认检索 Top-K
+
+llm:
+  # DeepSeek 兼容 OpenAI API
+  api_base: "https://api.deepseek.com/v1"
+  model: "deepseek-chat"
+  temperature: 0.3
+  max_tokens: 2000
+  top_p: 0.9
+
+chunking:
+  chunk_size: 800                   # 切片大小（字符数）
+  chunk_overlap: 150                # 切片重叠
+  # Modem 专业术语保护列表（不会被切断）
+  protected_terms:
+    - "QoS Flow"
+    - "PDU Session"
+    - "DRB"
+    - "SRB"
+    - "RLC"
+    - "PDCP"
+    - "SDAP"
+    - "MAC CE"
+    - "RNTI"
+    - "PCI"
+    - "SSB"
+    - "CSI-RS"
+    - "SRS"
+    - "PUCCH"
+    - "PUSCH"
+    - "PDCCH"
+    - "PDSCH"
+    - "NPN"
+    - "SNPN"
+    - "MIB"
+    - "SIB"
+    - "RRC"
+    - "NAS"
+    - "AMF"
+    - "SMF"
+    - "UPF"
+    - "gNB"
+    - "eNB"
+    - "ng-eNB"
+    - "EN-DC"
+    - "NR-DC"
+    - "CA"
+    - "EN-DC"
+    - "MR-DC"
+    - "IAB"
+    - "NTN"
+
+retrieval:
+  score_threshold: 0.3              # 相似度阈值（BGE 余弦相似度典型值 0.3~0.6）
+  hybrid_search: true               # 启用混合检索
+  keyword_weight: 0.3               # 关键词检索权重
+  vector_weight: 0.7                # 向量检索权重
+
+paths:
+  docs_root: "./docs"               # 文档根目录
+  logs_dir: "./logs"                # 日志目录
+
+logging:
+  level: "INFO"                     # DEBUG/INFO/WARNING/ERROR
+  max_bytes: 10485760               # 单个日志文件最大 10MB
+  backup_count: 5                   # 保留日志文件数

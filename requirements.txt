@@ -1,0 +1,36 @@
+# Modem RAG 知识库系统依赖
+# Python 3.10+
+
+# === RAG 框架 ===
+langchain==0.3.21
+langchain-community==0.3.20
+langchain-core==0.3.43
+
+# === 向量数据库 ===
+chromadb==1.10.4
+
+# === Embedding 模型 ===
+sentence-transformers==3.4.1
+torch>=2.0.0
+
+# === 文档解析 ===
+pypdf==5.3.0
+python-docx==1.1.2
+markdown==3.7.0
+unstructured>=0.16.0
+
+# === LLM 调用（OpenClaw 兼容 OpenAI SDK） ===
+openai>=1.0.0
+
+# === Web UI ===
+streamlit==1.43.1
+
+# === 工具 ===
+pyyaml==6.0.3
+python-dotenv==1.1.0
+loguru==0.7.3
+pydantic==2.11.1
+tiktoken>=0.9.0
+
+# === 测试 ===
+pytest>=8.0.0
